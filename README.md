@@ -78,6 +78,7 @@ x2y licenses --json
 | `--dpi <N>` | Image rendering DPI (default 150) |
 | `--data <xml>` | Data XML for an XSL template |
 | `--xsl <file>` | XSL template when input is XML data |
+| `--password <text>` / `--password-file <file>` | PDF opening password (user or owner); prefer the file form to keep secrets out of shell history |
 | `--font-dir <dir>` | Extra font directory (repeatable, highest priority) |
 | `--no-system-fonts` | Skip OS font lookup (explicit dirs + bundled OFL only) |
 | `--strict-fonts` | Fail when a requested font family is missing |

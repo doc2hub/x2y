@@ -79,6 +79,8 @@ Options:
 - --dpi N                      image DPI (default 150)
 - --data <xml>                 data XML for an XSL template
 - --xsl <file>                 template when input is XML data
+- --password <text>             PDF opening password (user or owner)
+- --password-file <file>        read PDF password from file (preferred)
 - --font-dir <dir>             extra font dir (repeatable; highest priority)
 - --no-system-fonts            disable OS font lookup (use explicit dirs + bundled OFL)
 - --strict-fonts               fail instead of fallback when a family is missing
