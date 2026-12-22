@@ -30,7 +30,7 @@ Linux x86_64 上 x2y 1.0.0 静态发布二进制端到端 CLI 测量。每次采
 ## 说明
 
 - 12 页 PDF 由简单 FO 夹具生成，测的是批量吞吐扩展性，不是复杂页面渲染。
-- Windows 与 macOS 二进制尚未做基准测试；macOS 二进制仅 ad-hoc 签名、未 Developer ID 签名/公证，尚未真机 smoke（见 README Gatekeeper 说明）。
+- Windows 与 macOS 基准数据尚未发布。macOS x86_64 已在 macOS 12.7.6 通过真机 smoke（系统 PingFang 字体 + 中文 FO/PDF 往返）；macOS arm64 仍待 Apple Silicon 验证。macOS 二进制仅 ad-hoc 签名（codesign 验证有效）、未 Developer ID 签名/公证，清除隔离前 Gatekeeper spctl 仍拒绝（见 README）。
 - 本报告未对 Apache FOP、Poppler、LibreOffice 做对比基准，不做跨工具耗时宣称。
 - 性能数据应在同一机器、同一二进制、同一迭代参数下比较；源码基准套件支持 Criterion 回归基准与保存 baseline 的回归脚本。
 - 12 页 FO→PDF、PDF→TXT、PDF→PNG smoke 已纳入常规 CLI 测试套件。

@@ -103,7 +103,7 @@ Every release also publishes `SHA256SUMS` and `latest.json`.
 xattr -d com.apple.quarantine ~/.local/bin/x2y
 ```
 
-Or allow it in System Settings → Privacy & Security. Real-hardware macOS smoke testing is still pending.
+Or allow it in System Settings → Privacy & Security. macOS x86_64 (macOS 12.7.6) has passed real-hardware smoke tests: doctor, system PingFang SC lookup, Chinese FO → PDF → TXT, --font-dir + --strict-fonts, and verify/merge --json errors. codesign verifies the ad-hoc signature on disk; spctl still rejects until quarantine is cleared. macOS arm64 still awaits Apple Silicon hardware validation.
 
 ## Quick start
 

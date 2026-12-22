@@ -31,7 +31,7 @@ Each sample includes process startup, input reading, conversion/rendering, and f
 ## Notes
 
 - The 12-page PDF was generated from a simple FO fixture; it measures throughput scaling rather than complex page rendering.
-- Windows and macOS binaries are not benchmarked yet; macOS binaries are ad-hoc signed, not Developer ID signed/notarized, and have not been smoke-tested on real hardware (Gatekeeper note in README).
+- Windows binaries and macOS benchmarks are not published yet. macOS x86_64 passed real-hardware smoke on macOS 12.7.6 (PingFang system font + Chinese FO/PDF roundtrip); macOS arm64 still awaits Apple Silicon validation. macOS binaries are ad-hoc signed (codesign verifies on disk), not Developer ID signed/notarized, and Gatekeeper spctl rejects until quarantine is cleared (see README).
 - Apache FOP has not been benchmarked in this report; no comparative timing claims are made against FOP, Poppler, or LibreOffice.
 - Performance numbers should be compared on the same machine, binary, and iteration parameters. The source benchmark harness also supports Criterion regression benchmarks and a baseline-regression script.
 - The benchmark suite is part of the x2y CLI source build; 12-page FO to PDF / PDF to TXT / PDF to PNG smoke tests run in the regular CLI test suite.
