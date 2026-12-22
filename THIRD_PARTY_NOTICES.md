@@ -14,10 +14,8 @@ and DejaVu Sans (Bitstream Vera license / DejaVu license); full texts are in lic
 | arrayref | 0.3.9 | BSD-2-Clause | https://github.com/droundy/arrayref |
 | arrayvec | 0.7.7 | MIT OR Apache-2.0 | https://github.com/bluss/arrayvec |
 | barcoders | 1.0.2 | MIT OR Apache-2.0 | https://github.com/buntine/barcoders |
-| base64 | 0.21.7 | MIT OR Apache-2.0 | https://github.com/marshallpierce/rust-base64 |
 | base64 | 0.22.1 | MIT OR Apache-2.0 | https://github.com/marshallpierce/rust-base64 |
 | bincode | 1.3.3 | MIT | https://github.com/servo/bincode |
-| bitflags | 1.3.2 | MIT/Apache-2.0 | https://github.com/bitflags/bitflags |
 | bitflags | 2.13.0 | MIT OR Apache-2.0 | https://github.com/bitflags/bitflags |
 | bytemuck | 1.25.0 | Zlib OR Apache-2.0 OR MIT | https://github.com/Lokathor/bytemuck |
 | byteorder-lite | 0.1.0 | Unlicense OR MIT | https://github.com/image-rs/byteorder-lite |
@@ -39,7 +37,6 @@ and DejaVu Sans (Bitstream Vera license / DejaVu license); full texts are in lic
 | fontconfig-parser | 0.5.8 | MIT | https://github.com/Riey/fontconfig-parser |
 | fontdb | 0.23.0 | MIT | https://github.com/RazrFalcon/fontdb |
 | fst | 0.4.7 | Unlicense/MIT | https://github.com/BurntSushi/fst |
-| gif | 0.13.3 | MIT OR Apache-2.0 | https://github.com/image-rs/image-gif |
 | gif | 0.14.2 | MIT OR Apache-2.0 | https://github.com/image-rs/image-gif |
 | hashbrown | 0.17.1 | MIT OR Apache-2.0 | https://github.com/rust-lang/hashbrown |
 | heck | 0.5.0 | MIT OR Apache-2.0 | https://github.com/withoutboats/heck |
@@ -77,7 +74,6 @@ and DejaVu Sans (Bitstream Vera license / DejaVu license); full texts are in lic
 | phf_macros | 0.11.3 | MIT | https://github.com/rust-phf/rust-phf |
 | phf_shared | 0.11.3 | MIT | https://github.com/rust-phf/rust-phf |
 | pico-args | 0.5.0 | MIT | https://github.com/RazrFalcon/pico-args |
-| png | 0.17.16 | MIT OR Apache-2.0 | https://github.com/image-rs/image-png |
 | png | 0.18.1 | MIT OR Apache-2.0 | https://github.com/image-rs/image-png |
 | polycool | 0.4.0 | MIT OR Apache-2.0 | https://github.com/linebender/kurbo |
 | proc-macro2 | 1.0.106 | MIT OR Apache-2.0 | https://github.com/dtolnay/proc-macro2 |
@@ -125,7 +121,6 @@ and DejaVu Sans (Bitstream Vera license / DejaVu license); full texts are in lic
 | tinystr | 0.7.6 | Unicode-3.0 | https://github.com/unicode-org/icu4x |
 | tinyvec | 1.12.0 | Zlib OR Apache-2.0 OR MIT | https://github.com/Lokathor/tinyvec |
 | tinyvec_macros | 0.1.1 | MIT OR Apache-2.0 OR Zlib | https://github.com/Soveu/tinyvec_macros |
-| ttf-parser | 0.20.0 | MIT OR Apache-2.0 | https://github.com/RazrFalcon/ttf-parser |
 | ttf-parser | 0.25.1 | MIT OR Apache-2.0 | https://github.com/harfbuzz/ttf-parser |
 | unicode-bidi | 0.3.18 | MIT OR Apache-2.0 | https://github.com/servo/unicode-bidi |
 | unicode-bidi-mirroring | 0.4.0 | MIT/Apache-2.0 | https://github.com/RazrFalcon/unicode-bidi-mirroring |
