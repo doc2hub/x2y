@@ -147,15 +147,3 @@ Always inspect exit code, JSON warnings, rendered PNGs, and extracted text befor
 8. Deliver source + command used + any missing fonts/assets/fields assumptions.
 
 See references/fo-patterns.md for page/header/page-number, table, XSL loop, seal/image and scenario patterns.
-
-## ft:oid / editor identity
-
-- Plain x2y CLI rendering does NOT require ft:oid or the ft namespace: standard XSL-FO/XSLT without ft extensions converts normally.
-- If the template will be opened/edited in the Flashtype visual editor or used with template.* authoring tools, nodes need stable unique ft:oid identities:
-  - declare xmlns:ft="http://flashtype/editor/oid" on the root;
-  - every layout element (fo:block, fo:table, fo:table-row, fo:table-cell, fo:inline, ...) gets a unique ft:oid;
-  - text runs and xsl:value-of content are identity-wrapped as fo:inline ft:text="1" ft:oid="..." so the editor can select them (inline span editing); the inner value itself must not repeat the same ft:oid;
-  - duplicates or missing ids break selection/undo/object references; let the SDK normalize them (ensureNodeOids / serializeStylesheet with withOids:true) rather than hand-generating ids when possible.
-- Editor identity is metadata only: it does not change layout or PDF/OFD content. Delivery/export serialization strips ft:oid and ft:text wrappers (withOids:false); do not rely on ft:oid attributes appearing in published output.
-- When generating a one-off .fo/.xsl for CLI only, omit ft:oid to keep the source clean; when handing a template to the editor, keep the ft identity form.
-
