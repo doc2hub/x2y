@@ -1,0 +1,112 @@
+---
+name: x2y
+description: Convert and inspect PDF/OFD documents and render XSL-FO / XSL templates with the x2y CLI (PDF<->OFD, PDF/OFD to PNG/TXT/JSON, FO/XML to PDF/OFD). Use when a task involves document format conversion, page rendering, text extraction, or XSL-FO typesetting.
+---
+
+# x2y CLI
+
+x2y is a single-binary command-line tool for PDF/OFD conversion, rendering, text extraction, and XSL-FO typesetting. It auto-detects input format from content and infers conversion direction from the output path or --to.
+
+## Install / locate the binary
+
+Check first:
+
+~~~bash
+command -v x2y && x2y --version || true
+~~~
+
+If missing, install from GitHub Releases (replace OWNER/REPO with the public repo; or set X2Y_REPO):
+
+Linux / macOS:
+~~~bash
+curl -fsSL https://raw.githubusercontent.com/OWNER/REPO/main/install.sh | X2Y_REPO=OWNER/REPO sh
+~~~
+
+Windows PowerShell:
+~~~powershell
+$env:X2Y_REPO = 'OWNER/REPO'
+irm https://raw.githubusercontent.com/OWNER/REPO/main/install.ps1 | iex
+~~~
+
+Package-manager fallback: npx x2y-cli (when the npm wrapper is published), or download the matching archive from the GitHub Release:
+- Linux x64: x2y-<version>-x86_64-unknown-linux-musl.tar.gz
+- Linux arm64: x2y-<version>-aarch64-unknown-linux-musl.tar.gz
+- Windows x64: x2y-<version>-x86_64-pc-windows-gnu.zip
+- macOS x64: x2y-<version>-x86_64-apple-darwin.tar.gz
+- macOS arm64: x2y-<version>-aarch64-apple-darwin.tar.gz
+Verify with SHA256SUMS from the same release. Mirror override: X2Y_DOWNLOAD_BASE=<asset-dir-url>.
+
+After install:
+~~~bash
+x2y doctor --json
+~~~
+
+## Core usage
+
+One entry, no old subcommand names:
+
+~~~bash
+x2y <input...> [output] [options]
+~~~
+
+Auto-detected conversions:
+- x2y report.pdf report.ofd          # PDF -> OFD
+- x2y report.ofd report.pdf          # OFD -> PDF
+- x2y report.pdf report.txt          # PDF -> plain text (form-feed between pages)
+- x2y report.pdf report.json         # PDF -> structured pages/spans/bbox/font
+- x2y report.pdf page1.png --page 1 --dpi 150
+- x2y report.pdf pages/ --all-pages --dpi 150   # pages/report.p001.png...
+- x2y report.pdf --to ofd            # auto-name report.ofd
+- x2y template.fo out.pdf
+- x2y template.xsl data.xml out.pdf  # XSL-FO template + XML data
+- x2y template.xsl data.xml out.ofd
+- x2y data.xml --xsl template.xsl --to pdf
+
+Inspection / environment:
+~~~bash
+x2y info report.pdf --json
+x2y doctor --json
+x2y fonts match "Noto Sans CJK SC" --json
+x2y verify signed.ofd --trust cert.der
+x2y merge a.ofd b.ofd --out merged.ofd
+~~~
+
+Options:
+- --to <pdf|ofd|png|txt|json>  output format when not inferable from output suffix
+- -o, --out <path>             output file or directory
+- --page N | --pages 1-3,5     page selection (1-based)
+- --all-pages                  render/extract all pages (images/text)
+- --dpi N                      image DPI (default 150)
+- --data <xml>                 data XML for an XSL template
+- --xsl <file>                 template when input is XML data
+- --font-dir <dir>             extra font dir (repeatable; highest priority)
+- --no-system-fonts            disable OS font lookup (use explicit dirs + bundled OFL)
+- --strict-fonts               fail instead of fallback when a family is missing
+- -f, --force                  overwrite existing outputs (default: refuse)
+- --json                       structured JSON result on stdout
+- --quiet                      suppress human-readable output
+
+## Rules and behavior
+
+- Input format is detected by content magic (%PDF-, OFD ZIP with OFD.xml, XML root fo:root vs xsl:stylesheet), not extension.
+- Output format comes from output suffix or --to; if ambiguous, x2y fails with exit code 2 instead of guessing.
+- Default output path: same directory and stem, new extension. Multi-page images use <stem>.pNNN.png. Existing outputs are not overwritten unless --force.
+- Exit codes: 0 success, 1 processing failure (missing/corrupt input, conversion/render/typeset error, output_exists), 2 invalid arguments or ambiguous intent.
+- With --json, success returns {ok:true,inputFormat,outputs:[{path,format,pages,bytes}],warnings}; errors return {ok:false,error:{code,message}} on stdout.
+- Fonts are loaded on demand only: no disk cache, no full system font scan, no loading unused fonts. Resolution order: --font-dir -> OS family query (fontconfig on Linux/macOS, registry on Windows) -> bundled OFL fallback. Missing families produce warnings and fallback; use --strict-fonts to fail.
+- Public builds bundle OFL fallback fonts only; PDF Standard 14 replacement does not rely on AGPL core14.
+
+## Typical agent workflow
+
+1. Run x2y doctor --json to confirm the environment (and whether system font query is available).
+2. Run x2y info <input> --json to verify inputFormat, page count, and font families.
+3. Run the conversion with an explicit output path (and --json). Check exit code and warnings; inspect outputs[].path, pages, bytes.
+4. For text extraction, prefer .json when you need page/bbox/font metadata; use .txt for plain text.
+5. For CJK or custom fonts, pass --font-dir <dir> containing the needed font files; do not assume CJK fonts exist in minimal containers.
+6. For XSL templates, pass data XML as the second input (or --data), and choose output suffix .pdf or .ofd.
+
+## Notes for skill packaging
+
+- Repo placeholders OWNER/REPO must be replaced with the actual public GitHub repository before publishing.
+- Keep install instructions pinned-version friendly: X2Y_VERSION=<version> or X2Y_TAG=v<version>; checksum verification is built into both install scripts.
+- Skill promotion surface: GitHub Release assets (SHA256SUMS + latest.json + install scripts) are the source of truth.
