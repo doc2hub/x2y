@@ -20,17 +20,18 @@ Windows PowerShell:
 irm https://raw.githubusercontent.com/fcy13/x2y/main/install.ps1 | iex
 ~~~
 
-## Why x2y (vs pdftotext / LibreOffice)
+## Why x2y (vs pdftotext / LibreOffice / Apache FOP)
 
-| Task / constraint | x2y | pdftotext / Poppler | LibreOffice headless |
-|---|---|---|---|
-| PDF ↔ OFD | Yes — auto-detected, one command | No | No |
-| PDF / OFD → PNG, TXT, structured JSON | Yes — page/span/bbox/font JSON, progress, timing | PDF text/PNG via separate tools, no rich JSON | Not the primary workflow |
-| XSL-FO (FO) or XSLT + XML → PDF / OFD | Yes | No | No native XSL-FO pipeline |
-| Deployment | One static binary; no JVM/browser/office runtime | Multiple native CLI tools | Large office suite runtime |
-| Script / CI / AI agent ergonomics | Stable exit codes, --json, deterministic naming, progress, elapsed, offline licenses | Varies per tool | Heavy / stateful for batch pipelines |
+| Task / constraint | x2y | pdftotext / Poppler | LibreOffice headless | Apache FOP |
+|---|---|---|---|---|
+| PDF ↔ OFD | Yes — auto-detected, one command | No | No | No |
+| PDF / OFD → PNG, TXT, structured JSON | Yes — page/span/bbox/font JSON, progress, timing | PDF text/PNG via separate tools, no rich JSON | Not the primary workflow | No (PNG is an FO render output, not PDF/OFD input) |
+| XSL-FO (FO) or XSLT + XML → PDF / OFD | Yes — PDF and OFD output | No | No native XSL-FO pipeline | XSL-FO → PDF/PS/PNG/RTF etc.; no OFD; XSLT usually external |
+| Deployment | One static binary; no JVM/browser/office runtime | Multiple native CLI tools | Large office suite runtime | JVM + FOP distribution + font/config setup |
+| Script / CI / AI agent ergonomics | Stable exit codes, --json, deterministic naming, progress, elapsed, offline licenses | Varies per tool | Heavy / stateful for batch pipelines | Java server/CLI; no unified JSON/progress/OFD pipeline |
+| Best fit | PDF/OFD interchange, rendering, extraction, FO/XSLT-FO typesetting | Simple PDF text/image extraction | Office documents | Mature XSL-FO → PDF rendering in Java stacks |
 
-Use the right tool for the job: Poppler is great for simple PDF text/image extraction, LibreOffice is great for office documents, and x2y handles PDF/OFD interchange, page rendering, structured extraction, and XSL-FO/XSLT-FO typesetting in one deterministic CLI.
+Use the right tool for the job: Poppler is great for simple PDF text/image extraction, LibreOffice is great for office documents, Apache FOP is a mature standards-focused XSL-FO renderer for Java environments, and x2y is a single static CLI that also handles PDF/OFD interchange, page rendering, structured extraction, and XSL-FO/XSLT-FO output to PDF or OFD.
 
 ## What it does
 
