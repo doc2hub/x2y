@@ -62,6 +62,9 @@ x2y data.xml --xsl template.xsl --to pdf
 x2y info report.pdf --json             # inspect format, pages, page size, fonts
 x2y doctor --json                      # environment self-check
 x2y fonts match "Noto Sans CJK SC" --json
+x2y licenses
+x2y licenses --section third-party
+x2y licenses --json
 ```
 
 ## Options
@@ -87,7 +90,9 @@ x2y fonts match "Noto Sans CJK SC" --json
 - **Format detection is content-based**: PDF (`%PDF-`), OFD (ZIP with `OFD.xml`), XML root `fo:root` vs `xsl:stylesheet`. Extension is only a fallback hint.
 - **Output naming**: same directory/stem with the target extension; multi-page images use `<stem>.pNNN.png`. Existing files are refused unless `--force`.
 - **Exit codes**: `0` success, `1` processing failure, `2` invalid arguments or ambiguous output intent.
-- **JSON results**: success returns `{ ok, inputFormat, outputs: [...], warnings }`; failures return `{ ok: false, error: { code, message } }`.
+- **JSON results**: success returns `{ ok, inputFormat, outputs: [...], warnings, elapsedMs }`; failures return `{ ok: false, error: { code, message } }`.
+- **Timing**: human output prints `elapsed: <N> ms`; JSON includes `elapsedMs`.
+- **Bundled licenses**: run `x2y licenses` (or `--section repo|binary|third-party|fonts`, `--json`) to print the bundled repository, binary, third-party and font licenses offline.
 - **Fonts are loaded on demand**: no disk font cache, no full system font scan, no eager loading. Resolution order: `--font-dir` → OS family query → bundled OFL fallback. Missing families warn and fall back unless `--strict-fonts` is set.
 - **Public binaries bundle only OFL fallback fonts**; PDF Standard 14 replacement does not require AGPL core14 assets.
 
