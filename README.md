@@ -84,6 +84,7 @@ x2y licenses --json
 | `-f, --force` | Overwrite existing output files |
 | `--json` | Print structured result JSON to stdout |
 | `--quiet` | Suppress human-readable output |
+| `--progress` / `--no-progress` | Force or disable page progress bar on stderr |
 
 ## Behavior
 
