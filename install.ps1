@@ -6,7 +6,7 @@
 #   X2Y_INSTALL_DIR    Install directory (default: $env:LOCALAPPDATA\Programs\x2y)
 $ErrorActionPreference = 'Stop'
 
-$repo = if ($env:X2Y_REPO) { $env:X2Y_REPO } else { 'flashtype193/x2y' }
+$repo = if ($env:X2Y_REPO) { $env:X2Y_REPO } else { 'fcy13/x2y' }
 $target = 'x86_64-pc-windows-gnu'
 $installDir = if ($env:X2Y_INSTALL_DIR) { $env:X2Y_INSTALL_DIR } else { Join-Path $env:LOCALAPPDATA 'Programs\x2y' }
 

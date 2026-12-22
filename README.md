@@ -17,7 +17,7 @@ Input format is auto-detected from file content; output format is inferred from 
 ### Linux / macOS
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/flashtype193/x2y/main/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/fcy13/x2y/main/install.sh | sh
 ```
 
 Optional environment variables: `X2Y_VERSION`, `X2Y_TAG`, `X2Y_DOWNLOAD_BASE`, `X2Y_INSTALL_DIR` (default `~/.local/bin`).
@@ -25,14 +25,14 @@ Optional environment variables: `X2Y_VERSION`, `X2Y_TAG`, `X2Y_DOWNLOAD_BASE`, `
 ### Windows (PowerShell)
 
 ```powershell
-irm https://raw.githubusercontent.com/flashtype193/x2y/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/fcy13/x2y/main/install.ps1 | iex
 ```
 
 Optional environment variables: `X2Y_VERSION`, `X2Y_TAG`, `X2Y_DOWNLOAD_BASE`, `X2Y_INSTALL_DIR` (default `%LOCALAPPDATA%\Programs\x2y`).
 
 ### Manual download
 
-Grab the archive for your platform from [Releases](https://github.com/flashtype193/x2y/releases), verify it against `SHA256SUMS`, and extract the `x2y` / `x2y.exe` binary:
+Grab the archive for your platform from [Releases](https://github.com/fcy13/x2y/releases), verify it against `SHA256SUMS`, and extract the `x2y` / `x2y.exe` binary:
 
 | Platform | Target |
 |---|---|

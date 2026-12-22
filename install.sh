@@ -8,7 +8,7 @@
 #   X2Y_INSTALL_DIR    Install directory (default: $HOME/.local/bin)
 set -eu
 
-REPO="${X2Y_REPO:-flashtype193/x2y}"
+REPO="${X2Y_REPO:-fcy13/x2y}"
 INSTALL_DIR="${X2Y_INSTALL_DIR:-$HOME/.local/bin}"
 
 fail() {
