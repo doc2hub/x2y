@@ -15,20 +15,19 @@ Check first:
 command -v x2y && x2y --version || true
 ~~~
 
-If missing, install from GitHub Releases (replace OWNER/REPO with the public repo; or set X2Y_REPO):
+If missing, install from GitHub Releases:
 
 Linux / macOS:
 ~~~bash
-curl -fsSL https://raw.githubusercontent.com/OWNER/REPO/main/install.sh | X2Y_REPO=OWNER/REPO sh
+curl -fsSL https://raw.githubusercontent.com/flashtype193/x2y/main/install.sh | sh
 ~~~
 
 Windows PowerShell:
 ~~~powershell
-$env:X2Y_REPO = 'OWNER/REPO'
-irm https://raw.githubusercontent.com/OWNER/REPO/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/flashtype193/x2y/main/install.ps1 | iex
 ~~~
 
-Package-manager fallback: npx x2y-cli (when the npm wrapper is published), or download the matching archive from the GitHub Release:
+Package-manager wrappers (npm/Homebrew/Scoop) are not published yet; use the install scripts or download the matching archive from the GitHub Release:
 - Linux x64: x2y-<version>-x86_64-unknown-linux-musl.tar.gz
 - Linux arm64: x2y-<version>-aarch64-unknown-linux-musl.tar.gz
 - Windows x64: x2y-<version>-x86_64-pc-windows-gnu.zip
@@ -110,9 +109,11 @@ Options:
 4. For text extraction, prefer .json when you need page/bbox/font metadata; use .txt for plain text.
 5. For CJK or custom fonts, pass --font-dir <dir> containing the needed font files; do not assume CJK fonts exist in minimal containers.
 6. For XSL templates, pass data XML as the second input (or --data), and choose output suffix .pdf or .ofd.
+7. For encrypted PDFs, pass --password-file <file> (preferred) or --password <text>; supports user or owner passwords.
 
 ## Notes for skill packaging
 
-- Repo placeholders OWNER/REPO must be replaced with the actual public GitHub repository before publishing.
+- Public repository: flashtype193/x2y.
 - Keep install instructions pinned-version friendly: X2Y_VERSION=<version> or X2Y_TAG=v<version>; checksum verification is built into both install scripts.
 - Skill promotion surface: GitHub Release assets (SHA256SUMS + latest.json + install scripts) are the source of truth.
+- Keep this skill in sync with README.md when CLI options or release targets change.
