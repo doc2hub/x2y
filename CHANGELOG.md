@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0 (unreleased)
+## 1.0.0 (2026-12-22)
 
 - Initial public release of the unified `x2y` CLI.
 - Auto-detected conversions: PDF/OFD ↔ PDF/OFD, PDF/OFD → PNG / TXT / JSON, FO / XSL+XML → PDF/OFD.
