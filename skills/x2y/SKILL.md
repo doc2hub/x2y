@@ -93,9 +93,10 @@ Options:
 - Output format comes from output suffix or --to; if ambiguous, x2y fails with exit code 2 instead of guessing.
 - Default output path: same directory and stem, new extension. Multi-page images use <stem>.pNNN.png. Existing outputs are not overwritten unless --force.
 - Exit codes: 0 success, 1 processing failure (missing/corrupt input, conversion/render/typeset error, output_exists), 2 invalid arguments or ambiguous intent.
-- With --json, success returns {ok:true,inputFormat,outputs:[{path,format,pages,bytes}],warnings,elapsedMs}; errors return {ok:false,error:{code,message}} on stdout.
+- With --json, success returns {ok:true,inputFormat,outputs:[{path,format,pages,bytes}],summary:{files,pages,bytes},warnings,elapsedMs}; errors return {ok:false,error:{code,message}} on stdout.
 - Multi-page image/text work prints a page progress bar on stderr (rendering [###---] 3/12 (25%)); default auto when stderr is a TTY, force/disable with --progress / --no-progress.
-- Human output appends | elapsed: <N> ms to the first output line; x2y licenses prints bundled repo/binary/third-party/font licenses offline.
+- Human output appends elapsed to a single result line. For multiple outputs (e.g. --all-pages) it prints one summary line instead of one line per file: first-path (+N more): format | total page(s) | total bytes | elapsed.
+- x2y licenses prints bundled repo/binary/third-party/font licenses offline.
 - Fonts are loaded on demand only: no disk cache, no full system font scan, no loading unused fonts. Resolution order: --font-dir -> OS family query (fontconfig on Linux/macOS, registry on Windows) -> bundled OFL fallback. Missing families produce warnings and fallback; use --strict-fonts to fail.
 - Public builds bundle OFL fallback fonts only; PDF Standard 14 replacement does not rely on AGPL core14.
 

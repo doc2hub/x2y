@@ -91,8 +91,10 @@ x2y licenses --json
 - **Format detection is content-based**: PDF (`%PDF-`), OFD (ZIP with `OFD.xml`), XML root `fo:root` vs `xsl:stylesheet`. Extension is only a fallback hint.
 - **Output naming**: same directory/stem with the target extension; multi-page images use `<stem>.pNNN.png`. Existing files are refused unless `--force`.
 - **Exit codes**: `0` success, `1` processing failure, `2` invalid arguments or ambiguous output intent.
-- **JSON results**: success returns `{ ok, inputFormat, outputs: [...], warnings, elapsedMs }`; failures return `{ ok: false, error: { code, message } }`.
-- **Timing**: human output prints `elapsed: <N> ms`; JSON includes `elapsedMs`.
+- **JSON results**: success returns `{ ok, inputFormat, outputs: [...], summary: { files, pages, bytes }, warnings, elapsedMs }`; failures return `{ ok: false, error: { code, message } }`.
+- **Timing**: human output appends elapsed to the result line; JSON includes `elapsedMs`.
+- **Progress**: multi-page image/text work prints a progress bar on stderr (`rendering [###---] 3/12 (25%)`); auto when stderr is a terminal, force/disable with `--progress` / `--no-progress`.
+- **Multi-output summary**: human output prints one summary line (`first-path (+N more): format | total page(s) | total bytes | elapsed: ...`); `--json` lists every output plus `summary`.
 - **Bundled licenses**: run `x2y licenses` (or `--section repo|binary|third-party|fonts`, `--json`) to print the bundled repository, binary, third-party and font licenses offline.
 - **Fonts are loaded on demand**: no disk font cache, no full system font scan, no eager loading. Resolution order: `--font-dir` → OS family query → bundled OFL fallback. Missing families warn and fall back unless `--strict-fonts` is set.
 - **Public binaries bundle only OFL fallback fonts**; PDF Standard 14 replacement does not require AGPL core14 assets.
