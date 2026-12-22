@@ -44,6 +44,22 @@ Use the right tool for the job: Poppler is great for simple PDF text/image extra
 
 Input format is detected from file content; output format is inferred from the output extension or --to. Built for scripts and AI agents: non-interactive, stable exit codes, and --json results.
 
+## Performance
+
+Measured end-to-end on Linux x86_64 with the 1.0.0 static release binary (median of 7 runs, including process startup and output writes):
+
+| Operation | Median |
+|---|---:|
+| PDF to OFD (1 page) | 80 ms |
+| OFD to PDF (1 page) | 32 ms |
+| PDF to PNG (1 page, 150 dpi) | 168 ms |
+| PDF to TXT / JSON (2 pages) | 58 ms |
+| XSL + XML to PDF (2 pages) | 274 ms |
+| PDF to TXT (12 pages) | 141 ms |
+| PDF to PNG x12 (72 dpi) | 145 ms |
+
+See [full benchmark details and methodology](docs/benchmarks.md). Windows and macOS benchmarks are not published yet.
+
 ## Install
 
 ### Linux / macOS
