@@ -158,7 +158,7 @@ x2y licenses --json
 - **Progress**: multi-page image/text work prints a progress bar on stderr (`rendering [###---] 3/12 (25%)`); auto when stderr is a terminal, force/disable with `--progress` / `--no-progress`.
 - **Multi-output summary**: human output prints one summary line (`first-path (+N more): format | total page(s) | total bytes | elapsed: ...`); `--json` lists every output plus `summary`.
 - **Bundled licenses**: run `x2y licenses` (or `--section repo|binary|third-party|fonts`, `--json`) to print the bundled repository, binary, third-party and font licenses offline.
-- **Fonts are loaded on demand**: no disk font cache, no full system font scan, no eager loading. Resolution order: `--font-dir` → OS family query → bundled OFL fallback. Missing families warn and fall back unless `--strict-fonts` is set.
+- **Fonts are loaded on demand**: no disk font cache, no full system font scan, no eager loading. Resolution order: `--font-dir` → OS family query → bundled OFL fallback. Missing families warn and fall back unless `--strict-fonts` is set. Supported font containers: `.ttf`, `.ttc`, and static OpenType `.otf` (CFF/CFF1); localized family names are matched, and the best weight/style face is selected. Variable/CFF2 OTF subsetting is not supported and falls back to full embedding.
 - **Public binaries bundle only OFL fallback fonts**; PDF Standard 14 replacement does not require AGPL core14 assets.
 
 ## AI skills
