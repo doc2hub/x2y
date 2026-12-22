@@ -96,7 +96,9 @@ Options:
 - Output format comes from output suffix or --to; if ambiguous, x2y fails with exit code 2 instead of guessing.
 - Default output path: same directory and stem, new extension. Multi-page images use <stem>.pNNN.png. Existing outputs are not overwritten unless --force.
 - Exit codes: 0 success, 1 processing failure (missing/corrupt input, conversion/render/typeset error, output_exists), 2 invalid arguments or ambiguous intent.
-- With --json, success returns {ok:true,inputFormat,outputs:[{path,format,pages,bytes}],summary:{files,pages,bytes},warnings,elapsedMs}; errors return {ok:false,error:{code,message}} on stdout.
+
+- verify and merge are human-readable only and reject --json with exit code 2; --json is supported by conversions, info, doctor, fonts, and licenses.
+- Font loss is fatal: PDF/OFD render or extraction exits 1 with text_rendering_incomplete when glyphs/text objects are skipped; FO/XSL missing families emit a CRITICAL warning unless --strict-fonts is used. For CJK use --font-dir <static fonts> --strict-fonts. Variable fonts (fvar) are skipped/rejected; instantiate a static instance.- With --json, success returns {ok:true,inputFormat,outputs:[{path,format,pages,bytes}],summary:{files,pages,bytes},warnings,elapsedMs}; errors return {ok:false,error:{code,message}} on stdout.
 - Multi-page image/text work prints a page progress bar on stderr (rendering [###---] 3/12 (25%)); default auto when stderr is a TTY, force/disable with --progress / --no-progress.
 - Human output appends elapsed to a single result line. For multiple outputs (e.g. --all-pages) it prints one summary line instead of one line per file: first-path (+N more): format | total page(s) | total bytes | elapsed.
 - x2y licenses prints bundled repo/binary/third-party/font licenses offline.

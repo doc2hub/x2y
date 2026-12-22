@@ -154,11 +154,12 @@ x2y licenses --json
 - **Output naming**: same directory/stem with the target extension; multi-page images use `<stem>.pNNN.png`. Existing files are refused unless `--force`.
 - **Exit codes**: `0` success, `1` processing failure, `2` invalid arguments or ambiguous output intent.
 - **JSON results**: success returns `{ ok, inputFormat, outputs: [...], summary: { files, pages, bytes }, warnings, elapsedMs }`; failures return `{ ok: false, error: { code, message } }`.
+- **verify / merge**: human-readable output only; they do not accept --json (exit code 2 with a clear message). JSON is supported by conversions, info, doctor, fonts, and licenses.
 - **Timing**: human output appends elapsed to the result line; JSON includes `elapsedMs`.
 - **Progress**: multi-page image/text work prints a progress bar on stderr (`rendering [###---] 3/12 (25%)`); auto when stderr is a terminal, force/disable with `--progress` / `--no-progress`.
 - **Multi-output summary**: human output prints one summary line (`first-path (+N more): format | total page(s) | total bytes | elapsed: ...`); `--json` lists every output plus `summary`.
 - **Bundled licenses**: run `x2y licenses` (or `--section repo|binary|third-party|fonts`, `--json`) to print the bundled repository, binary, third-party and font licenses offline.
-- **Fonts are loaded on demand**: no disk font cache, no full system font scan, no eager loading. Resolution order: `--font-dir` → OS family query → bundled OFL fallback. Missing families warn and fall back unless `--strict-fonts` is set. Supported font containers: `.ttf`, `.ttc`, and static OpenType `.otf` (CFF/CFF1); localized family names are matched, and the best weight/style face is selected. Variable/CFF2 OTF subsetting is not supported and falls back to full embedding.
+- **Fonts are loaded on demand**: no disk font cache, no eager loading. Resolution order: --font-dir → OS family query (fontconfig on Linux; fontconfig if present or macOS font database fallback on macOS; registry on Windows) → bundled OFL fallback. Missing families emit a CRITICAL warning and fall back unless --strict-fonts is set. Recommended for CJK: always pass --font-dir <static-fonts> --strict-fonts. Rendering/extraction exits 1 with text_rendering_incomplete if glyphs/text are skipped. Supported containers: .ttf, .ttc, static .otf (CFF/CFF1); localized family aliases are matched and best weight/style face is selected; variable fonts (fvar) are skipped/rejected and CFF2 subsetting is unsupported (instantiate a static wght=400 instance).
 - **Public binaries bundle only OFL fallback fonts**; PDF Standard 14 replacement does not require AGPL core14 assets.
 
 ## AI skills

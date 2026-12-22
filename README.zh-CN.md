@@ -152,11 +152,12 @@ x2y licenses --json
 - **输出命名**：默认同目录同文件名主体换目标后缀；多页图片为 <stem>.pNNN.png。已有文件默认拒绝覆盖，除非 --force。
 - **退出码**：0 成功、1 处理失败、2 参数无效或输出意图不明确。
 - **JSON 结果**：成功返回 { ok, inputFormat, outputs: [...], summary: { files, pages, bytes }, warnings, elapsedMs }；失败返回 { ok: false, error: { code, message } }。
+- **verify / merge**：只提供人类可读输出，不支持 --json（传入返回退出码 2 并给出明确提示）。--json 适用于转换、info、doctor、fonts、licenses。
 - **耗时**：人类可读输出把耗时并入结果行；JSON 提供 elapsedMs。
 - **进度**：多页图片/文本输出在 stderr 显示页进度条（rendering [###---] 3/12 (25%)）；stderr 为终端时自动开启，可用 --progress / --no-progress 强制/关闭。
 - **多输出汇总**：人类可读输出只打印一行汇总（first-path (+N more): format | total page(s) | total bytes | elapsed: ...）；--json 保留每个输出明细并附加 summary。
 - **内置许可**：运行 x2y licenses（支持 --section repo|binary|third-party|fonts、--json）可离线输出仓库、二进制、第三方和字体许可。
-- **字体按需加载**：无磁盘缓存、不全量扫描系统字体、不提前加载。顺序：--font-dir → 系统字体查询 → 内置 OFL 兜底。缺失字体默认告警并回退，设置 --strict-fonts 则失败。 支持 .ttf、.ttc 与静态 OpenType .otf（CFF/CFF1）；支持本地化 family 名匹配并选择最合适字重/样式；可变/CFF2 OTF 暂不支持子集化，会回退完整嵌入。
+- **字体按需加载**：无磁盘缓存、不提前加载。顺序：--font-dir → 系统字体查询（Linux 用 fontconfig；macOS 有 fontconfig 时优先，否则用 macOS 字体库回退；Windows 查字体注册表）→ 内置 OFL 兜底。缺失字体打印 CRITICAL 警告并回退（加 --strict-fonts 直接失败）；中文场景建议固定使用 --font-dir <静态字体目录> --strict-fonts。渲染/提取若发生字形或文本跳过，返回 text_rendering_incomplete 且退出码 1。支持容器：.ttf、.ttc、静态 .otf（CFF/CFF1）；支持本地化 family 别名并择优字重/样式；可变字体（fvar）会被跳过/拒绝，CFF2 子集化不支持（请先实例化静态 wght=400 实例）。
 - **公开二进制只带 OFL 兜底字体**；PDF Standard 14 替换不依赖 AGPL core14 资源。
 
 ## AI 技能
