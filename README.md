@@ -61,6 +61,8 @@ Measured end-to-end on Linux x86_64 with the 1.0.0 static release binary (median
 
 See [full benchmark details and methodology](docs/benchmarks.md). Windows and macOS benchmarks are not published yet.
 
+*The 12-page figure uses a simple text-only FO-generated PDF at 72 dpi, while the 1-page PNG figure is a receipt page at 150 dpi with raster/vector content. They are not directly comparable; see the benchmark notes for details.*
+
 ## Install
 
 ### Linux / macOS
@@ -92,6 +94,14 @@ Grab the archive for your platform from [Releases](https://github.com/fcy13/x2y/
 | macOS arm64 | `aarch64-apple-darwin` |
 
 Every release also publishes `SHA256SUMS` and `latest.json`.
+
+**macOS Gatekeeper note:** macOS binaries are ad-hoc signed but not Developer ID signed or notarized. If macOS blocks a downloaded binary, clear the quarantine flag after installing:
+
+```bash
+xattr -d com.apple.quarantine ~/.local/bin/x2y
+```
+
+Or allow it in System Settings → Privacy & Security. Real-hardware macOS smoke testing is still pending.
 
 ## Quick start
 
