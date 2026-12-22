@@ -1,5 +1,7 @@
 # x2y 1.0.0 Benchmarks
 
+English | [简体中文](benchmarks.zh-CN.md)
+
 End-to-end CLI measurements for the x2y 1.0.0 Linux x86_64 static release binary.
 Each sample includes process startup, input reading, conversion/rendering, and file output.
 

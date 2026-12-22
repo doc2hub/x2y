@@ -1,5 +1,7 @@
 # x2y
 
+English | [简体中文](README.zh-CN.md)
+
 **One static binary for PDF ↔ OFD, PNG / TXT / JSON extraction, and XSL-FO → print-ready PDF / OFD.**
 
 No JVM, no browser runtime, no LibreOffice: content-based input detection, automatic output naming,
