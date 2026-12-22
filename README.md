@@ -100,9 +100,10 @@ x2y licenses --json
 - **Fonts are loaded on demand**: no disk font cache, no full system font scan, no eager loading. Resolution order: `--font-dir` → OS family query → bundled OFL fallback. Missing families warn and fall back unless `--strict-fonts` is set.
 - **Public binaries bundle only OFL fallback fonts**; PDF Standard 14 replacement does not require AGPL core14 assets.
 
-## AI skill
+## AI skills
 
-The `skills/x2y/SKILL.md` file describes installation, commands, options, error handling, and font rules for AI agents.
+- `skills/x2y/SKILL.md`: installation, commands, options, error handling, font rules and verification workflow for AI agents.
+- `skills/x2y-fo/SKILL.md` (+ `references/fo-patterns.md`): how to author XSL-FO and XSLT-FO templates that render cleanly with x2y (page masters, headers/footers, page numbers, tables, data loops, fonts, images/seals).
 
 ## Repository scope and license
 

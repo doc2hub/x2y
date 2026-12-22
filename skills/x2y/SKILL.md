@@ -7,6 +7,8 @@ description: Convert and inspect PDF/OFD documents and render XSL-FO / XSL templ
 
 x2y is a single-binary command-line tool for PDF/OFD conversion, rendering, text extraction, and XSL-FO typesetting. It auto-detects input format from content and infers conversion direction from the output path or --to.
 
+For authoring XSL-FO / XSLT-FO templates that render with x2y, also read the fo-authoring skill: skills/x2y-fo/SKILL.md (and its references/fo-patterns.md).
+
 ## Install / locate the binary
 
 Check first:
