@@ -1,16 +1,48 @@
 # x2y
 
-**Fast document conversion & XSL-FO typesetting CLI — PDF, OFD, images, text.**
+**One static binary for PDF ↔ OFD, PNG / TXT / JSON extraction, and XSL-FO → print-ready PDF / OFD.**
 
-x2y is a single-binary command-line tool for:
+No JVM, no browser runtime, no LibreOffice: content-based input detection, automatic output naming,
+structured JSON results with elapsed timing, page progress, and on-demand fonts with bundled OFL fallback.
+Built for scripts, CI pipelines, and AI agents (install skills are included under skills/).
+
+![x2y demo](docs/demo.gif)
+
+One-line install:
+
+~~~bash
+curl -fsSL https://raw.githubusercontent.com/fcy13/x2y/main/install.sh | sh
+~~~
+
+Windows PowerShell:
+
+~~~powershell
+irm https://raw.githubusercontent.com/fcy13/x2y/main/install.ps1 | iex
+~~~
+
+## Why x2y (vs pdftotext / LibreOffice)
+
+| Task / constraint | x2y | pdftotext / Poppler | LibreOffice headless |
+|---|---|---|---|
+| PDF ↔ OFD | Yes — auto-detected, one command | No | No |
+| PDF / OFD → PNG, TXT, structured JSON | Yes — page/span/bbox/font JSON, progress, timing | PDF text/PNG via separate tools, no rich JSON | Not the primary workflow |
+| XSL-FO (FO) or XSLT + XML → PDF / OFD | Yes | No | No native XSL-FO pipeline |
+| Deployment | One static binary; no JVM/browser/office runtime | Multiple native CLI tools | Large office suite runtime |
+| Script / CI / AI agent ergonomics | Stable exit codes, --json, deterministic naming, progress, elapsed, offline licenses | Varies per tool | Heavy / stateful for batch pipelines |
+
+Use the right tool for the job: Poppler is great for simple PDF text/image extraction, LibreOffice is great for office documents, and x2y handles PDF/OFD interchange, page rendering, structured extraction, and XSL-FO/XSLT-FO typesetting in one deterministic CLI.
+
+## What it does
 
 - PDF ↔ OFD conversion
 - PDF / OFD → PNG images (single page or all pages)
 - PDF / OFD → plain text or structured JSON (pages / spans / bbox / font info)
 - XSL-FO (FO) and XSL Template + XML data → PDF or OFD
+- Encrypted PDF opening with --password / --password-file
 - OFD merge and signature / structure verification
+- Offline bundled license notice command (x2y licenses)
 
-Input format is auto-detected from file content; output format is inferred from the output extension or `--to`. Built for scripts and AI agents: non-interactive, stable exit codes, and `--json` results.
+Input format is detected from file content; output format is inferred from the output extension or --to. Built for scripts and AI agents: non-interactive, stable exit codes, and --json results.
 
 ## Install
 

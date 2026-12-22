@@ -1,7 +1,7 @@
 #!/bin/sh
 # x2y installer for Linux / macOS (POSIX sh).
 # Env:
-#   X2Y_REPO           GitHub repo owner/name (default placeholder, change before release)
+#   X2Y_REPO           GitHub repo owner/name (default: fcy13/x2y)
 #   X2Y_VERSION        Pin a version (default: latest from latest.json)
 #   X2Y_TAG            Override release tag (default: v<version>)
 #   X2Y_DOWNLOAD_BASE  Mirror/download base directory URL (default: GitHub release asset base)

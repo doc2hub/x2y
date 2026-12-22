@@ -1,6 +1,6 @@
 # x2y installer for Windows (PowerShell 5+ / 7+).
 # Env:
-#   X2Y_REPO           GitHub repo owner/name (default placeholder, change before release)
+#   X2Y_REPO           GitHub repo owner/name (default: fcy13/x2y)
 #   X2Y_VERSION        Pin a version (default: latest from latest.json)
 #   X2Y_DOWNLOAD_BASE  Mirror/download base directory URL (optional)
 #   X2Y_INSTALL_DIR    Install directory (default: $env:LOCALAPPDATA\Programs\x2y)
