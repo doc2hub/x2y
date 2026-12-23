@@ -100,3 +100,5 @@ jobs:
           test -s work/merged.ofd
           ./smoke/x2y info work/merged.ofd --json | tee work/merged.json
           cat work/out.txt
+
+# Trigger Apple Silicon smoke for v1.0.1
