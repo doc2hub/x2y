@@ -1,6 +1,6 @@
 # x2y Binary License
 
-Copyright (c) 2026 flashtype193
+Copyright (c) 2026 doc2hub(wenshu)
 
 Prebuilt x2y binaries ("Binaries") are provided free of charge for personal and commercial use.
 
