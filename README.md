@@ -103,7 +103,7 @@ Every release also publishes `SHA256SUMS` and `latest.json`.
 xattr -d com.apple.quarantine ~/.local/bin/x2y
 ```
 
-Or allow it in System Settings → Privacy & Security. macOS x86_64 (macOS 12.7.6) has passed real-hardware smoke tests: doctor, system PingFang SC lookup, Chinese FO → PDF → TXT, --font-dir + --strict-fonts, and verify/merge --json errors. codesign verifies the ad-hoc signature on disk; spctl still rejects until quarantine is cleared. macOS arm64 still awaits Apple Silicon hardware validation.
+Or allow it in System Settings → Privacy & Security. macOS x86_64 (macOS 12.7.6) has passed real-hardware smoke tests: doctor, system PingFang SC lookup, Chinese FO → PDF → TXT, --font-dir + --strict-fonts, and verify/merge --json errors. macOS arm64 (Apple Silicon, GitHub `macos-15-arm64` runner) has passed smoke tests: archive SHA-256 / `latest.json` verification, `x2y 1.0.1` doctor (`arch=aarch64`), system CJK lookup (`Hiragino Sans GB`), Chinese XSL AVT / `xsl:attribute` FO → PDF → TXT, and OFD `merge --out`. codesign verifies the ad-hoc signature on disk; spctl still rejects until quarantine is cleared.
 
 ## Quick start
 

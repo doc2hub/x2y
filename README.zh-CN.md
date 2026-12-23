@@ -101,7 +101,7 @@ irm https://raw.githubusercontent.com/doc2hub/x2y/main/install.ps1 | iex
 xattr -d com.apple.quarantine ~/.local/bin/x2y
 ~~~
 
-或在 系统设置 → 隐私与安全性 中放行。macOS x86_64（macOS 12.7.6）已通过真机 smoke：doctor、系统 PingFang SC 查找、中文 FO → PDF → TXT、--font-dir + --strict-fonts、verify/merge --json 错误。codesign 验证磁盘上的 ad-hoc 签名有效；清除隔离前 spctl 仍拒绝。macOS arm64 仍待 Apple Silicon 真机验证。
+或在 系统设置 → 隐私与安全性 中放行。macOS x86_64（macOS 12.7.6）已通过真机 smoke：doctor、系统 PingFang SC 查找、中文 FO → PDF → TXT、--font-dir + --strict-fonts、verify/merge --json 错误。macOS arm64（Apple Silicon，GitHub `macos-15-arm64` runner）已通过 smoke：归档 SHA-256 / `latest.json` 校验、`x2y 1.0.1` doctor（`arch=aarch64`）、系统 CJK 字体查找（`Hiragino Sans GB`）、中文 XSL AVT / `xsl:attribute` FO → PDF → TXT、OFD `merge --out`。codesign 验证磁盘上的 ad-hoc 签名有效；清除隔离前 spctl 仍拒绝。
 
 ## 快速开始
 
