@@ -1,14 +1,14 @@
 #!/bin/sh
 # x2y installer for Linux / macOS (POSIX sh).
 # Env:
-#   X2Y_REPO           GitHub repo owner/name (default: fcy13/x2y)
+#   X2Y_REPO           GitHub repo owner/name (default: doc2hub/x2y)
 #   X2Y_VERSION        Pin a version (default: latest from latest.json)
 #   X2Y_TAG            Override release tag (default: v<version>)
 #   X2Y_DOWNLOAD_BASE  Mirror/download base directory URL (default: GitHub release asset base)
 #   X2Y_INSTALL_DIR    Install directory (default: $HOME/.local/bin)
 set -eu
 
-REPO="${X2Y_REPO:-fcy13/x2y}"
+REPO="${X2Y_REPO:-doc2hub/x2y}"
 INSTALL_DIR="${X2Y_INSTALL_DIR:-$HOME/.local/bin}"
 
 fail() {

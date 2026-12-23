@@ -1,12 +1,12 @@
 # x2y installer for Windows (PowerShell 5+ / 7+).
 # Env:
-#   X2Y_REPO           GitHub repo owner/name (default: fcy13/x2y)
+#   X2Y_REPO           GitHub repo owner/name (default: doc2hub/x2y)
 #   X2Y_VERSION        Pin a version (default: latest from latest.json)
 #   X2Y_DOWNLOAD_BASE  Mirror/download base directory URL (optional)
 #   X2Y_INSTALL_DIR    Install directory (default: $env:LOCALAPPDATA\Programs\x2y)
 $ErrorActionPreference = 'Stop'
 
-$repo = if ($env:X2Y_REPO) { $env:X2Y_REPO } else { 'fcy13/x2y' }
+$repo = if ($env:X2Y_REPO) { $env:X2Y_REPO } else { 'doc2hub/x2y' }
 $target = 'x86_64-pc-windows-gnu'
 $installDir = if ($env:X2Y_INSTALL_DIR) { $env:X2Y_INSTALL_DIR } else { Join-Path $env:LOCALAPPDATA 'Programs\x2y' }
 

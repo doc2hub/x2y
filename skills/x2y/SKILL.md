@@ -21,12 +21,12 @@ If missing, install from GitHub Releases:
 
 Linux / macOS:
 ~~~bash
-curl -fsSL https://raw.githubusercontent.com/fcy13/x2y/main/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/doc2hub/x2y/main/install.sh | sh
 ~~~
 
 Windows PowerShell:
 ~~~powershell
-irm https://raw.githubusercontent.com/fcy13/x2y/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/doc2hub/x2y/main/install.ps1 | iex
 ~~~
 
 Package-manager wrappers (npm/Homebrew/Scoop) are not published yet; use the install scripts or download the matching archive from the GitHub Release:
@@ -117,7 +117,7 @@ Options:
 
 ## Notes for skill packaging
 
-- Public repository: fcy13/x2y.
+- Public repository: doc2hub/x2y.
 - Keep install instructions pinned-version friendly: X2Y_VERSION=<version> or X2Y_TAG=v<version>; checksum verification is built into both install scripts.
 - Skill promotion surface: GitHub Release assets (SHA256SUMS + latest.json + install scripts) are the source of truth.
 - Keep this skill in sync with README.md when CLI options or release targets change.

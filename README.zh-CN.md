@@ -11,13 +11,13 @@
 一行安装：
 
 ~~~bash
-curl -fsSL https://raw.githubusercontent.com/fcy13/x2y/main/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/doc2hub/x2y/main/install.sh | sh
 ~~~
 
 Windows PowerShell：
 
 ~~~powershell
-irm https://raw.githubusercontent.com/fcy13/x2y/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/doc2hub/x2y/main/install.ps1 | iex
 ~~~
 
 ## 为什么选 x2y（对比 pdftotext / LibreOffice / Apache FOP）
@@ -68,7 +68,7 @@ Linux x86_64 上使用 1.0.0 静态发布二进制端到端实测（7 次中位�
 ### Linux / macOS
 
 ~~~bash
-curl -fsSL https://raw.githubusercontent.com/fcy13/x2y/main/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/doc2hub/x2y/main/install.sh | sh
 ~~~
 
 可选环境变量：X2Y_VERSION、X2Y_TAG、X2Y_DOWNLOAD_BASE、X2Y_INSTALL_DIR（默认 ~/.local/bin）。
@@ -76,14 +76,14 @@ curl -fsSL https://raw.githubusercontent.com/fcy13/x2y/main/install.sh | sh
 ### Windows（PowerShell）
 
 ~~~powershell
-irm https://raw.githubusercontent.com/fcy13/x2y/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/doc2hub/x2y/main/install.ps1 | iex
 ~~~
 
 可选环境变量：X2Y_VERSION、X2Y_TAG、X2Y_DOWNLOAD_BASE、X2Y_INSTALL_DIR（默认 %LOCALAPPDATA%\Programs\x2y）。
 
 ### 手动下载
 
-从 [Releases](https://github.com/fcy13/x2y/releases) 下载对应平台归档，用 SHA256SUMS 校验后解压出 x2y / x2y.exe：
+从 [Releases](https://github.com/doc2hub/x2y/releases) 下载对应平台归档，用 SHA256SUMS 校验后解压出 x2y / x2y.exe：
 
 | 平台 | Target |
 |---|---|
