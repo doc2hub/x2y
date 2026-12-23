@@ -44,6 +44,29 @@ Notes:
 - format examples on fo:page-number: format="1", "01", "0001", "i", "I", "a", "A".
 - initial-page-number on a later page-sequence restarts numbering; omit it to continue.
 
+### 2.1 Font inheritance, multi-font and rare glyphs
+
+```xml
+<!-- Put base font on page-sequence: it covers BOTH static-content and flow -->
+<fo:page-sequence master-reference="A4" id="doc-body"
+  font-family="Source Han Sans CN, DejaVu Sans" font-size="10pt" line-height="1.45">
+  <fo:static-content flow-name="xsl-region-after">
+    <fo:block font-size="8pt" text-align="center">第 <fo:page-number/> 页</fo:block>
+  </fo:static-content>
+  <fo:flow flow-name="xsl-region-body">
+    <fo:block font-size="18pt" font-weight="bold">标题 Title</fo:block>
+    <!-- ordinary blocks/cells inherit font-family + font-size + line-height -->
+    <fo:block>正文段落 with symbols ⚡ and 生僻字 𠀀 if covered by a listed font.</fo:block>
+  </fo:flow>
+</fo:page-sequence>
+```
+
+- Prefer `fo:page-sequence` as the common font root: setting font-family/font-size/line-height once removes repeating them on every block/cell and still covers the sibling `fo:static-content`.
+- `fo:root` font attributes are not propagated by flashtype; `fo:flow` does not inherit into `fo:static-content` (set header/footer explicitly if fonts live on flow).
+- `font-family="A, B"` is a per-character fallback list: the first family that has the glyph draws it. Include a symbol/Latin font (for example DejaVu Sans) for symbols/IPA/Greek and a CJK Ext font for rare hanzi when the main CJK font lacks them.
+- `--strict-fonts` verifies that requested families exist, not glyph coverage. A missing glyph can disappear from TXT with empty JSON warnings — verify the extracted text (and PNG) for rare characters/symbols.
+- Deterministic runs: `x2y doc.fo out.pdf --font-dir <fonts> --no-system-fonts --strict-fonts --json`; check availability with `x2y fonts match "Family" --json`.
+
 ## 3. Key/value information grid (borderless table)
 
 ```xml
@@ -98,6 +121,49 @@ Notes:
 - Amount/number columns: text-align="end"; vertical centering: display-align="center" on fo:table-cell.
 - Totals: place outside the xsl:for-each loop.
 
+### 4.1 Cross-page table borders and continuation hint rows
+
+```xml
+<fo:table table-layout="fixed" width="180mm" border-collapse="collapse"
+          border-complete="true">
+  <fo:table-column column-width="15mm"/>
+  <fo:table-column column-width="105mm"/>
+  <fo:table-column column-width="60mm"/>
+  <fo:table-header>
+    <fo:table-row omit-on-first-page="true">
+      <fo:table-cell number-columns-spanned="3" border="0.5pt solid #333" padding="1.2mm">
+        <fo:block font-size="8pt">接上表</fo:block>
+      </fo:table-cell>
+    </fo:table-row>
+    <fo:table-row>
+      <fo:table-cell border="0.5pt solid #333" padding="1.5mm"><fo:block font-weight="bold">No.</fo:block></fo:table-cell>
+      <fo:table-cell border="0.5pt solid #333" padding="1.5mm"><fo:block font-weight="bold">Item</fo:block></fo:table-cell>
+      <fo:table-cell border="0.5pt solid #333" padding="1.5mm"><fo:block font-weight="bold" text-align="end">Amount</fo:block></fo:table-cell>
+    </fo:table-row>
+  </fo:table-header>
+  <fo:table-body>
+    <xsl:for-each select="/invoice/items/item">
+      <fo:table-row>
+        <fo:table-cell border="0.3pt solid #666" padding="1.5mm"><fo:block><xsl:value-of select="position()"/></fo:block></fo:table-cell>
+        <fo:table-cell border="0.3pt solid #666" padding="1.5mm"><fo:block><xsl:value-of select="name"/></fo:block></fo:table-cell>
+        <fo:table-cell border="0.3pt solid #666" padding="1.5mm"><fo:block text-align="end"><xsl:value-of select="amount"/></fo:block></fo:table-cell>
+      </fo:table-row>
+    </xsl:for-each>
+  </fo:table-body>
+  <fo:table-footer>
+    <fo:table-row omit-on-last-page="true">
+      <fo:table-cell number-columns-spanned="3" border="0.5pt solid #333" padding="1.2mm">
+        <fo:block font-size="8pt">接下表</fo:block>
+      </fo:table-cell>
+    </fo:table-row>
+  </fo:table-footer>
+</fo:table>
+```
+
+- `border-complete="true"` on the table closes the border at every page-break fragment (including rowspan continuation breaks). It is also valid on `fo:block` for multi-page bordered blocks.
+- `omit-on-first-page="true"` suppresses the hint row on the first page; `omit-on-last-page="true"` suppresses it on the last page; hidden rows consume zero height.
+- Keep the hint row spanning all columns and (usually) without side borders; validate every page of the rendered output around the page break.
+
 ## 5. Text, blocks and pagination controls
 
 ```xml
@@ -113,6 +179,30 @@ Notes:
 - space-before/space-after/margin control spacing; avoid blank blocks.
 - Use border-top/border-bottom on a block for divider lines; use background-color for highlight.
 - Fixed-height blocks with background use fo:block-container with height.
+
+### 5.1 Line breaking, hyphenation and unbreakable strings
+
+```xml
+<!-- Hyphenate a long English word in a narrow column (built-in en-US dictionary) -->
+<fo:block margin-right="150mm" language="en" country="US"
+  hyphenate="true" hyphenation-push-character-count="2" hyphenation-remain-character-count="2">
+  ab characteristically
+</fo:block>
+
+<!-- Allow breaks after listed punctuation for data strings without spaces -->
+<fo:block margin-right="150mm" break-after-punctuation=",;">abc,efg,12356;445</fo:block>
+
+<!-- Optional invisible break opportunity (zero-width space) -->
+<fo:block>ABCDEFG&#x200B;HIJKLMN</fo:block>
+
+<!-- Keep one line (may overflow; widen column or reduce font) -->
+<fo:block wrap-option="no-wrap">INV-2026-000123456789</fo:block>
+```
+
+- `hyphenate` only applies to ASCII alpha words with en-US patterns; set `language="en" country="US"`. Tune `hyphenation-character` (default `-`), `hyphenation-push-character-count`, `hyphenation-remain-character-count`.
+- `break-after-punctuation` is an inherited flashtype extension; it does not protect numeric strings (a listed comma also breaks `1,234`).
+- U+200B (`&#x200B;`) is zero-width/invisible and only creates a break opportunity; useful at CJK/Latin boundaries or between code chunks.
+- These properties belong on the inner `fo:block` inside table cells. Page/column break control is separate: `keep-with-next`, `keep-together`, `widows`, `orphans`, `break-before`.
 
 ## 6. Images and seal overlays
 
