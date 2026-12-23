@@ -133,7 +133,7 @@ x2y licenses --json
 | Option | Meaning |
 |---|---|
 | `--to <pdf\|ofd\|png\|txt\|json>` | Output format when it cannot be inferred |
-| `-o, --out <path>` | Output file or directory |
+| `-o, --out <path>` | Output file or directory (conversion commands; `merge` uses `--out`) |
 | `--page <N>` / `--pages 1-3,5` | Page selection (1-based) |
 | `--all-pages` | Process all pages |
 | `--dpi <N>` | Image rendering DPI (default 150) |

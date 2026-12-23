@@ -1,0 +1,102 @@
+name: macOS arm64 smoke
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/macos-arm64-smoke.yml'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Release version (e.g. 1.0.1); empty = latest release'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  macos-arm64:
+    runs-on: macos-14
+    steps:
+      - name: Resolve release tag
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -n "${{ inputs.version }}" ]; then
+            VERSION="${{ inputs.version }}"
+            TAG="v${VERSION#v}"
+          else
+            TAG="$(curl -fsSL -H "Authorization: Bearer ${{ github.token }}" "https://api.github.com/repos/${GITHUB_REPOSITORY}/releases/latest" | python3 -c 'import json,sys; print(json.load(sys.stdin)["tag_name"])')"
+            VERSION="${TAG#v}"
+          fi
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+          echo "TAG=$TAG" >> "$GITHUB_ENV"
+          echo "Testing $TAG on $RUNNER_OS/$RUNNER_ARCH"
+
+      - name: Download and verify release arm64 archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          BASE="https://github.com/${GITHUB_REPOSITORY}/releases/download/${TAG}"
+          FILE="x2y-${VERSION}-aarch64-apple-darwin.tar.gz"
+          curl -fsSL "$BASE/$FILE" -o "$FILE"
+          curl -fsSL "$BASE/SHA256SUMS" -o SHA256SUMS
+          curl -fsSL "$BASE/latest.json" -o latest.json
+          grep "  ${FILE}$" SHA256SUMS | shasum -a 256 -c -
+          python3 - <<'PY'
+          import hashlib, json, os
+          meta = json.load(open('latest.json'))
+          asset = meta['assets']['aarch64-apple-darwin']
+          data = open(asset['file'], 'rb').read()
+          assert len(data) == asset['size'], (len(data), asset['size'])
+          assert hashlib.sha256(data).hexdigest() == asset['sha256']
+          print('latest.json arm64 sha256/size OK')
+          PY
+          test "$(uname -m)" = "arm64"
+          mkdir -p smoke
+          tar -xzf "$FILE" -C smoke
+          ./smoke/x2y --version
+          ./smoke/x2y doctor --json | tee doctor.json
+          grep -q '"arch": "aarch64"' doctor.json
+
+      - name: Chinese FO -> PDF -> TXT and merge smoke
+        shell: bash
+        run: |
+          set -euo pipefail
+          ./smoke/x2y fonts match "PingFang SC" --json | tee font.json
+          mkdir -p work
+          cat > work/var.xsl <<'XSL'
+          <?xml version="1.0" encoding="UTF-8"?>
+          <xsl:stylesheet version="1.0"
+            xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
+            xmlns:fo="http://www.w3.org/1999/XSL/Format">
+            <xsl:variable name="font">PingFang SC</xsl:variable>
+            <xsl:template match="/">
+              <fo:root>
+                <fo:layout-master-set>
+                  <fo:simple-page-master master-name="A" page-width="210mm" page-height="140mm">
+                    <fo:region-body/>
+                  </fo:simple-page-master>
+                </fo:layout-master-set>
+                <fo:page-sequence master-reference="A" font-family="{$font}">
+                  <fo:flow flow-name="xsl-region-body">
+                    <fo:block font-family="{$font}">中文测试</fo:block>
+                    <fo:block><xsl:attribute name="font-family"><xsl:value-of select="$font"/></xsl:attribute>变量属性中文</fo:block>
+                  </fo:flow>
+                </fo:page-sequence>
+              </fo:root>
+            </xsl:template>
+          </xsl:stylesheet>
+          XSL
+          echo '<root/>' > work/data.xml
+          ./smoke/x2y work/var.xsl work/data.xml work/out.pdf --strict-fonts --json | tee work/conv.json
+          ./smoke/x2y work/out.pdf work/out.txt --force --quiet
+          grep -q "中文测试" work/out.txt
+          grep -q "变量属性中文" work/out.txt
+          ./smoke/x2y work/var.xsl work/data.xml work/a.ofd --strict-fonts --json
+          ./smoke/x2y work/var.xsl work/data.xml work/b.ofd --strict-fonts --json
+          ./smoke/x2y merge work/a.ofd work/b.ofd --out work/merged.ofd
+          test -s work/merged.ofd
+          ./smoke/x2y info work/merged.ofd --json | tee work/merged.json
+          cat work/out.txt

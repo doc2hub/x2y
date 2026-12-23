@@ -74,7 +74,7 @@ x2y merge a.ofd b.ofd --out merged.ofd
 
 Options:
 - --to <pdf|ofd|png|txt|json>  output format when not inferable from output suffix
-- -o, --out <path>             output file or directory
+- -o, --out <path>             output file or directory (conversions; merge uses --out)
 - --page N | --pages 1-3,5     page selection (1-based)
 - --all-pages                  render/extract all pages (images/text)
 - --dpi N                      image DPI (default 150)

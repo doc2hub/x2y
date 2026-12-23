@@ -131,7 +131,7 @@ x2y licenses --json
 | 选项 | 含义 |
 |---|---|
 | --to <pdf\|ofd\|png\|txt\|json> | 无法从输出后缀推导时的输出格式 |
-| -o, --out <path> | 输出文件或目录 |
+| -o, --out <path> | 输出文件或目录（转换命令；`merge` 使用 `--out`） |
 | --page <N> / --pages 1-3,5 | 页选择（从 1 开始） |
 | --all-pages | 处理全部页 |
 | --dpi <N> | 图片渲染 DPI（默认 150） |
