@@ -64,14 +64,31 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          ./smoke/x2y fonts match "PingFang SC" --json | tee font.json
+          echo "=== macOS CJK system fonts ==="
+          ls /System/Library/Fonts 2>/dev/null | head -40 || true
+          if command -v fc-list >/dev/null 2>&1; then fc-list :lang=zh family file 2>/dev/null | head -20 || true; fi
+          FONT=""
+          for cand in "PingFang SC" "Hiragino Sans GB" "Heiti SC" "Songti SC" "STHeiti" "Arial Unicode MS"; do
+            safe="${cand// /_}"
+            if ./smoke/x2y fonts match "$cand" --json > "font-${safe}.json" 2>/dev/null; then
+              FONT="$cand"
+              echo "Matched CJK system font: $FONT"
+              cat "font-${safe}.json"
+              break
+            fi
+          done
+          if [ -z "$FONT" ]; then
+            echo "No candidate system CJK font matched"
+            find /System/Library/Fonts /Library/Fonts -maxdepth 2 -type f 2>/dev/null | head -100 || true
+            exit 1
+          fi
           mkdir -p work
-          cat > work/var.xsl <<'XSL'
+          cat > work/var.template.xsl <<'XSL'
           <?xml version="1.0" encoding="UTF-8"?>
           <xsl:stylesheet version="1.0"
             xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
             xmlns:fo="http://www.w3.org/1999/XSL/Format">
-            <xsl:variable name="font">PingFang SC</xsl:variable>
+            <xsl:variable name="font">__FONT__</xsl:variable>
             <xsl:template match="/">
               <fo:root>
                 <fo:layout-master-set>
@@ -89,6 +106,11 @@ jobs:
             </xsl:template>
           </xsl:stylesheet>
           XSL
+          FONT="$FONT" python3 - <<'PY'
+          import os, pathlib
+          src = pathlib.Path('work/var.template.xsl').read_text(encoding='utf-8')
+          pathlib.Path('work/var.xsl').write_text(src.replace('__FONT__', os.environ['FONT']), encoding='utf-8')
+          PY
           echo '<root/>' > work/data.xml
           ./smoke/x2y work/var.xsl work/data.xml work/out.pdf --strict-fonts --json | tee work/conv.json
           ./smoke/x2y work/out.pdf work/out.txt --force --quiet
