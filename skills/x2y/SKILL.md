@@ -69,12 +69,15 @@ x2y info report.pdf --json
 x2y doctor --json
 x2y fonts match "Noto Sans CJK SC" --json
 x2y verify signed.ofd --trust cert.der
+x2y merge a.pdf b.pdf --out merged.pdf
 x2y merge a.ofd b.ofd --out merged.ofd
+x2y split merged.pdf --pages 1-2,5 --out pages.pdf
+x2y split merged.pdf --out pages/
 ~~~
 
 Options:
 - --to <pdf|ofd|png|txt|json>  output format when not inferable from output suffix
-- -o, --out <path>             output file or directory (conversions; merge uses --out)
+- -o, --out <path>             output file or directory (conversions, merge, split)
 - --page N | --pages 1-3,5     page selection (1-based)
 - --all-pages                  render/extract all pages (images/text)
 - --dpi N                      image DPI (default 150)
@@ -97,8 +100,10 @@ Options:
 - Default output path: same directory and stem, new extension. Multi-page images use <stem>.pNNN.png. Existing outputs are not overwritten unless --force.
 - Exit codes: 0 success, 1 processing failure (missing/corrupt input, conversion/render/typeset error, output_exists), 2 invalid arguments or ambiguous intent.
 
-- verify and merge are human-readable only and reject --json with exit code 2; --json is supported by conversions, info, doctor, fonts, and licenses.
-- Font loss is fatal: PDF/OFD render or extraction exits 1 with text_rendering_incomplete when glyphs/text objects are skipped; FO/XSL missing families emit a CRITICAL warning unless --strict-fonts is used. For CJK use --font-dir <static fonts> --strict-fonts. Variable fonts (fvar) are skipped/rejected; instantiate a static instance.- With --json, success returns {ok:true,inputFormat,outputs:[{path,format,pages,bytes}],summary:{files,pages,bytes},warnings,elapsedMs}; errors return {ok:false,error:{code,message}} on stdout.
+- merge and split support --json (same result shape as conversions), --password/--password-file (PDF), and --force; verify is human-readable only and rejects --json with exit code 2.
+- merge requires PDF and OFD inputs of one format (mixing formats is a usage error); the default output is <first-stem>.merged.<pdf|ofd>. split with --pages extracts the selected pages (1-based, order preserved) into one document (default <stem>.split.<pdf|ofd>); without --pages it writes one file per page (<stem>.pNNN.<pdf|ofd>, or inside the --out directory). Output format is always the input format. Signed PDFs are refused for split and as the first merge input (rewriting invalidates signatures); encrypted PDFs need --password/--password-file and are written decrypted with a warning.
+- Font loss is fatal: PDF/OFD render or extraction exits 1 with text_rendering_incomplete when glyphs/text objects are skipped; FO/XSL missing families emit a CRITICAL warning unless --strict-fonts is used. For CJK use --font-dir <static fonts> --strict-fonts. Variable fonts (fvar) are skipped/rejected; instantiate a static instance.
+- With --json, success returns {ok:true,inputFormat,outputs:[{path,format,pages,bytes}],summary:{files,pages,bytes},warnings,elapsedMs}; errors return {ok:false,error:{code,message}} on stdout.
 - Multi-page image/text work prints a page progress bar on stderr (rendering [###---] 3/12 (25%)); default auto when stderr is a TTY, force/disable with --progress / --no-progress.
 - Human output appends elapsed to a single result line. For multiple outputs (e.g. --all-pages) it prints one summary line instead of one line per file: first-path (+N more): format | total page(s) | total bytes | elapsed.
 - x2y licenses prints bundled repo/binary/third-party/font licenses offline.

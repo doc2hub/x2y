@@ -40,7 +40,7 @@ irm https://raw.githubusercontent.com/doc2hub/x2y/main/install.ps1 | iex
 - PDF / OFD → 纯文本或结构化 JSON（页 / 文本片段 / bbox / 字体信息）
 - XSL-FO（FO）以及 XSL 模板 + XML 数据 → PDF 或 OFD
 - 加密 PDF：使用 --password / --password-file 打开
-- OFD 合并、签名与结构校验
+- PDF / OFD 合并（同格式）与拆分（`--pages` 选页提取或逐页拆分）、签名与结构校验
 - 离线读取内置许可声明（x2y licenses）
 
 输入格式按文件内容检测；输出格式由输出后缀或 --to 推导。面向脚本和 AI Agent：非交互、退出码稳定、支持 --json。
@@ -101,7 +101,7 @@ irm https://raw.githubusercontent.com/doc2hub/x2y/main/install.ps1 | iex
 xattr -d com.apple.quarantine ~/.local/bin/x2y
 ~~~
 
-或在 系统设置 → 隐私与安全性 中放行。macOS x86_64（macOS 12.7.6）已通过真机 smoke：doctor、系统 PingFang SC 查找、中文 FO → PDF → TXT、--font-dir + --strict-fonts、verify/merge --json 错误。macOS arm64（Apple Silicon，GitHub `macos-15-arm64` runner）已通过 smoke：归档 SHA-256 / `latest.json` 校验、`x2y 1.0.1` doctor（`arch=aarch64`）、系统 CJK 字体查找（`Hiragino Sans GB`）、中文 XSL AVT / `xsl:attribute` FO → PDF → TXT、OFD `merge --out`。codesign 验证磁盘上的 ad-hoc 签名有效；清除隔离前 spctl 仍拒绝。
+或在 系统设置 → 隐私与安全性 中放行。macOS x86_64（macOS 12.7.6）已通过真机 smoke：doctor、系统 PingFang SC 查找、中文 FO → PDF → TXT、--font-dir + --strict-fonts、verify --json 错误。macOS arm64（Apple Silicon，GitHub `macos-15-arm64` runner）已通过 smoke：归档 SHA-256 / `latest.json` 校验、`x2y 1.0.1` doctor（`arch=aarch64`）、系统 CJK 字体查找（`Hiragino Sans GB`）、中文 XSL AVT / `xsl:attribute` FO → PDF → TXT、OFD `merge --out`。codesign 验证磁盘上的 ad-hoc 签名有效；清除隔离前 spctl 仍拒绝。
 
 ## 快速开始
 
@@ -124,6 +124,10 @@ x2y fonts match "Noto Sans CJK SC" --json
 x2y licenses
 x2y licenses --section third-party
 x2y licenses --json
+
+x2y merge a.pdf b.pdf --out merged.pdf   # 合并 PDF（也可合并 OFD）
+x2y split merged.pdf --pages 1-2,5 --out pages.pdf
+x2y split merged.pdf --out pages/        # 每页拆成一个文件
 ~~~
 
 ## 选项
@@ -131,8 +135,8 @@ x2y licenses --json
 | 选项 | 含义 |
 |---|---|
 | --to <pdf\|ofd\|png\|txt\|json> | 无法从输出后缀推导时的输出格式 |
-| -o, --out <path> | 输出文件或目录（转换命令；`merge` 使用 `--out`） |
-| --page <N> / --pages 1-3,5 | 页选择（从 1 开始） |
+| -o, --out <path> | 输出文件或目录（转换、合并、拆分） |
+| --page <N> / --pages 1-3,5 | 页选择（从 1 开始；`split` 同样使用） |
 | --all-pages | 处理全部页 |
 | --dpi <N> | 图片渲染 DPI（默认 150） |
 | --data <xml> | XSL 模板的数据 XML |
@@ -152,7 +156,8 @@ x2y licenses --json
 - **输出命名**：默认同目录同文件名主体换目标后缀；多页图片为 <stem>.pNNN.png。已有文件默认拒绝覆盖，除非 --force。
 - **退出码**：0 成功、1 处理失败、2 参数无效或输出意图不明确。
 - **JSON 结果**：成功返回 { ok, inputFormat, outputs: [...], summary: { files, pages, bytes }, warnings, elapsedMs }；失败返回 { ok: false, error: { code, message } }。
-- **verify / merge**：只提供人类可读输出，不支持 --json（传入返回退出码 2 并给出明确提示）。--json 适用于转换、info、doctor、fonts、licenses。
+- **merge / split**：支持 `--json`、`--force`、`--password` / `--password-file`（PDF）。`merge` 要求输入为同一种格式（PDF 合 PDF、OFD 合 OFD；混并报用法错），默认输出 `<first-stem>.merged.<pdf|ofd>`；`split` 带 `--pages` 时按页序提取成一份文档（默认 `<stem>.split.<pdf|ofd>`），不带时逐页拆成 `<stem>.pNNN.<pdf|ofd>`（可放 `--out` 目录）。拆页和合并首个输入带签名会被拒绝；加密 PDF 给口令后输出解密文件并告警。
+- **verify**：只提供人类可读输出，不支持 --json（传入返回退出码 2 并给出明确提示）。--json 适用于转换、merge、split、info、doctor、fonts、licenses。
 - **耗时**：人类可读输出把耗时并入结果行；JSON 提供 elapsedMs。
 - **进度**：多页图片/文本输出在 stderr 显示页进度条（rendering [###---] 3/12 (25%)）；stderr 为终端时自动开启，可用 --progress / --no-progress 强制/关闭。
 - **多输出汇总**：人类可读输出只打印一行汇总（first-path (+N more): format | total page(s) | total bytes | elapsed: ...）；--json 保留每个输出明细并附加 summary。

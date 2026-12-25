@@ -42,7 +42,7 @@ Use the right tool for the job: Poppler is great for simple PDF text/image extra
 - PDF / OFD → plain text or structured JSON (pages / spans / bbox / font info)
 - XSL-FO (FO) and XSL Template + XML data → PDF or OFD
 - Encrypted PDF opening with --password / --password-file
-- OFD merge and signature / structure verification
+- PDF / OFD merge (same format) and split (`--pages` extraction or one file per page), plus signature / structure verification
 - Offline bundled license notice command (x2y licenses)
 
 Input format is detected from file content; output format is inferred from the output extension or --to. Built for scripts and AI agents: non-interactive, stable exit codes, and --json results.
@@ -103,7 +103,7 @@ Every release also publishes `SHA256SUMS` and `latest.json`.
 xattr -d com.apple.quarantine ~/.local/bin/x2y
 ```
 
-Or allow it in System Settings → Privacy & Security. macOS x86_64 (macOS 12.7.6) has passed real-hardware smoke tests: doctor, system PingFang SC lookup, Chinese FO → PDF → TXT, --font-dir + --strict-fonts, and verify/merge --json errors. macOS arm64 (Apple Silicon, GitHub `macos-15-arm64` runner) has passed smoke tests: archive SHA-256 / `latest.json` verification, `x2y 1.0.1` doctor (`arch=aarch64`), system CJK lookup (`Hiragino Sans GB`), Chinese XSL AVT / `xsl:attribute` FO → PDF → TXT, and OFD `merge --out`. codesign verifies the ad-hoc signature on disk; spctl still rejects until quarantine is cleared.
+Or allow it in System Settings → Privacy & Security. macOS x86_64 (macOS 12.7.6) has passed real-hardware smoke tests: doctor, system PingFang SC lookup, Chinese FO → PDF → TXT, --font-dir + --strict-fonts, and verify --json errors. macOS arm64 (Apple Silicon, GitHub `macos-15-arm64` runner) has passed smoke tests: archive SHA-256 / `latest.json` verification, `x2y 1.0.1` doctor (`arch=aarch64`), system CJK lookup (`Hiragino Sans GB`), Chinese XSL AVT / `xsl:attribute` FO → PDF → TXT, and OFD `merge --out`. codesign verifies the ad-hoc signature on disk; spctl still rejects until quarantine is cleared.
 
 ## Quick start
 
@@ -126,6 +126,10 @@ x2y fonts match "Noto Sans CJK SC" --json
 x2y licenses
 x2y licenses --section third-party
 x2y licenses --json
+
+x2y merge a.pdf b.pdf --out merged.pdf   # merge PDFs (or OFDs)
+x2y split merged.pdf --pages 1-2,5 --out pages.pdf
+x2y split merged.pdf --out pages/        # one file per page
 ```
 
 ## Options
@@ -133,8 +137,8 @@ x2y licenses --json
 | Option | Meaning |
 |---|---|
 | `--to <pdf\|ofd\|png\|txt\|json>` | Output format when it cannot be inferred |
-| `-o, --out <path>` | Output file or directory (conversion commands; `merge` uses `--out`) |
-| `--page <N>` / `--pages 1-3,5` | Page selection (1-based) |
+| `-o, --out <path>` | Output file or directory (conversions, merge, split) |
+| `--page <N>` / `--pages 1-3,5` | Page selection (1-based; also used by `split`) |
 | `--all-pages` | Process all pages |
 | `--dpi <N>` | Image rendering DPI (default 150) |
 | `--data <xml>` | Data XML for an XSL template |
@@ -154,7 +158,8 @@ x2y licenses --json
 - **Output naming**: same directory/stem with the target extension; multi-page images use `<stem>.pNNN.png`. Existing files are refused unless `--force`.
 - **Exit codes**: `0` success, `1` processing failure, `2` invalid arguments or ambiguous output intent.
 - **JSON results**: success returns `{ ok, inputFormat, outputs: [...], summary: { files, pages, bytes }, warnings, elapsedMs }`; failures return `{ ok: false, error: { code, message } }`.
-- **verify / merge**: human-readable output only; they do not accept --json (exit code 2 with a clear message). JSON is supported by conversions, info, doctor, fonts, and licenses.
+- **merge / split**: support `--json`, `--force`, and `--password`/`--password-file` (PDF). `merge` requires PDF or OFD inputs of one format (mixing formats is a usage error); default output is `<first-stem>.merged.<pdf|ofd>`. `split` with `--pages` extracts selected pages into one document (default `<stem>.split.<pdf|ofd>`); without `--pages` it writes one file per page (`<stem>.pNNN.<pdf|ofd>`, or inside the `--out` directory). Signed PDFs are refused for split and as the first merge input; encrypted PDFs are written decrypted with a warning.
+- **verify**: human-readable output only; it does not accept --json (exit code 2 with a clear message). JSON is supported by conversions, merge, split, info, doctor, fonts, and licenses.
 - **Timing**: human output appends elapsed to the result line; JSON includes `elapsedMs`.
 - **Progress**: multi-page image/text work prints a progress bar on stderr (`rendering [###---] 3/12 (25%)`); auto when stderr is a terminal, force/disable with `--progress` / `--no-progress`.
 - **Multi-output summary**: human output prints one summary line (`first-path (+N more): format | total page(s) | total bytes | elapsed: ...`); `--json` lists every output plus `summary`.
